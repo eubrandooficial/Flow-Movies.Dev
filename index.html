@@ -426,47 +426,6 @@
     .showcase-list li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 700; }
     .showcase-list svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    /* ELENCO */
-    .actors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-    .actor-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s;
-    }
-    .actor-card:hover { transform: translateY(-5px); border-color: var(--border-strong); background: var(--surface-2); }
-
-    .actor-photo {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: var(--surface-2);
-      position: relative;
-    }
-
-    .actor-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s var(--ease);
-    }
-    .actor-card:hover .actor-photo img { transform: scale(1.06); }
-
-    .actor-info { padding: 20px; }
-    .actor-info h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 3px; }
-    .actor-role {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .actor-info p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
-
     /* CATEGORIAS */
     .cat-grid { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -599,6 +558,86 @@
     .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; max-width: 620px; }
     .cta-box p { color: var(--muted); max-width: 520px; font-size: 0.98rem; }
 
+    /* APOIE / COCA-COLA */
+    .donation-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 44px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .donation-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(230, 57, 70, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .coke-icon {
+      font-size: 3rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 14px rgba(230, 57, 70, 0.4));
+    }
+    .donation-box h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .donation-box p {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.96rem;
+    }
+    .pix-area {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .pix-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pix-key-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pix-key-row code {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      word-break: break-all;
+    }
+    .donation-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
     /* FOOTER */
     footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 32px; }
     .foot-inner {
@@ -627,21 +666,19 @@
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .split-grid, .steps-grid { grid-template-columns: 1fr; }
-      .actors-grid { grid-template-columns: repeat(2, 1fr); }
       .theme-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .features-grid { grid-template-columns: 1fr; }
-      .actors-grid { grid-template-columns: 1fr; }
       .theme-grid { grid-template-columns: 1fr; }
       .hero { padding: 42px 0 26px; }
       .screen-card { flex: 0 0 180px; border-radius: 22px; }
       .screen-card img { border-radius: 16px; }
       .strip-arrow { display: none; }
       .strip-track { padding: 10px 20px; gap: 12px; }
-      .cta-box { padding: 36px 20px; }
+      .cta-box, .donation-box { padding: 36px 20px; }
     }
   </style>
 </head>
@@ -659,10 +696,11 @@
 
       <nav class="nav-links">
         <a href="#recursos">Recursos</a>
-        <a href="#elenco">Elenco</a>
         <a href="#categorias">Categorias</a>
+        <a href="#personalizacao">Personalização</a>
         <a href="#instalacao">Instalação</a>
         <a href="#faq">Dúvidas</a>
+        <a href="#apoie">Apoie</a>
       </nav>
 
       <a class="btn btn-primary btn-sm" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies1.0.1/Flow_Movies_v1.0.1.APK">
@@ -683,7 +721,7 @@
       <h1 class="hero-anim d1">Cinema, séries e animes no seu bolso.</h1>
 
       <p class="hero-anim d2">
-        O Flow Movies reúne filmes, séries completas por temporadas e um modo dedicado de animes em uma interface rápida, escura e personalizável — agora com elenco detalhado, biografias, categorias e ainda mais opções de personalização.
+        O Flow Movies reúne filmes, séries completas por temporadas e um modo dedicado de animes em uma interface rápida, escura e personalizável — agora com categorias organizadas e ainda mais opções de personalização.
       </p>
 
       <div class="hero-actions hero-anim d3">
@@ -770,7 +808,7 @@
       <div class="sec-head reveal">
         <span class="sec-kicker">Qualidades do App</span>
         <h2>Projetado para assistir sem travamentos e do seu jeito.</h2>
-        <p>Cada recurso do Flow Movies foi pensado para entregar praticidade na busca, escolha de idioma, informações do elenco e personalização visual.</p>
+        <p>Cada recurso do Flow Movies foi pensado para entregar praticidade na busca, escolha de idioma, categorias e personalização visual.</p>
       </div>
 
       <div class="features-grid">
@@ -796,15 +834,6 @@
           </div>
           <h3>Modo Anime Integrado</h3>
           <p>Alterne do catálogo de filmes e séries para um ambiente dedicado a animes com episódios, filmes e fontes SUB e DUB.</p>
-        </article>
-
-        <article class="f-card reveal">
-          <span class="f-tag">Novo 1.0.1</span>
-          <div class="f-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3>Elenco e Biografias</h3>
-          <p>Cada título agora exibe fotos dos atores, nomes, papéis e biografias detalhadas do elenco principal, direto na tela do filme ou série.</p>
         </article>
 
         <article class="f-card reveal">
@@ -846,7 +875,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Filtros por categoria e informações completas de elenco
+              Filtros por categoria e navegação simplificada
             </li>
           </ul>
         </div>
@@ -873,86 +902,7 @@
     </div>
   </section>
 
-  <!-- ELENCO (NOVO 1.0.1) -->
-  <section id="elenco">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="sec-kicker">Novo na Versão 1.0.1</span>
-        <h2>Conheça quem está por trás de cada cena.</h2>
-        <p>Agora cada título exibe fotos dos atores, nomes, papéis e biografias detalhadas. Confira exemplos de elenco em destaque no app.</p>
-      </div>
-
-      <div class="actors-grid">
-        <article class="actor-card reveal">
-          <div class="actor-photo">
-            <img src="atores/wagner-moura.jpg" alt="Wagner Moura" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Wagner+Moura&background=151515&color=ffffff&size=400&bold=true&length=2';">
-          </div>
-          <div class="actor-info">
-            <h3>Wagner Moura</h3>
-            <span class="actor-role">Ator e diretor</span>
-            <p>Baiano conhecido como Capitão Nascimento em Tropa de Elite e como Pablo Escobar na série Narcos, com carreira marcante no cinema e no streaming.</p>
-          </div>
-        </article>
-
-        <article class="actor-card reveal">
-          <div class="actor-photo">
-            <img src="atores/fernanda-montenegro.jpg" alt="Fernanda Montenegro" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Fernanda+Montenegro&background=151515&color=ffffff&size=400&bold=true&length=2';">
-          </div>
-          <div class="actor-info">
-            <h3>Fernanda Montenegro</h3>
-            <span class="actor-role">Atriz</span>
-            <p>Uma das maiores atrizes do Brasil, indicada ao Oscar de Melhor Atriz por Central do Brasil, com carreira brilhante no teatro, cinema e TV.</p>
-          </div>
-        </article>
-
-        <article class="actor-card reveal">
-          <div class="actor-photo">
-            <img src="atores/selton-mello.jpg" alt="Selton Mello" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Selton+Mello&background=151515&color=ffffff&size=400&bold=true&length=2';">
-          </div>
-          <div class="actor-info">
-            <h3>Selton Mello</h3>
-            <span class="actor-role">Ator e diretor</span>
-            <p>Mineiro destaque em O Auto da Compadecida, O Palhaço e na dublagem de personagens icônicos, além de uma carreira sólida como diretor.</p>
-          </div>
-        </article>
-
-        <article class="actor-card reveal">
-          <div class="actor-photo">
-            <img src="atores/alice-braga.jpg" alt="Alice Braga" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Alice+Braga&background=151515&color=ffffff&size=400&bold=true&length=2';">
-          </div>
-          <div class="actor-info">
-            <h3>Alice Braga</h3>
-            <span class="actor-role">Atriz</span>
-            <p>Paulistana com carreira internacional, vista em Cidade de Deus, Eu Sou a Lenda, Elysium e na série Queen of the South.</p>
-          </div>
-        </article>
-
-        <article class="actor-card reveal">
-          <div class="actor-photo">
-            <img src="atores/rodrigo-santoro.jpg" alt="Rodrigo Santoro" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Rodrigo+Santoro&background=151515&color=ffffff&size=400&bold=true&length=2';">
-          </div>
-          <div class="actor-info">
-            <h3>Rodrigo Santoro</h3>
-            <span class="actor-role">Ator</span>
-            <p>Carioca com passagem por Hollywood em filmes como 300 e séries como Lost e Westworld, além de grande destaque no cinema nacional.</p>
-          </div>
-        </article>
-
-        <article class="actor-card reveal">
-          <div class="actor-photo">
-            <img src="atores/tais-araujo.jpg" alt="Taís Araújo" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Ta%C3%ADs+Ara%C3%BAjo&background=151515&color=ffffff&size=400&bold=true&length=2';">
-          </div>
-          <div class="actor-info">
-            <h3>Taís Araújo</h3>
-            <span class="actor-role">Atriz</span>
-            <p>Carioca premiada por trabalhos em Da Cor do Pecado, Cheias de Charme e Viver a Vida, com forte presença na TV e no streaming.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATEGORIAS (NOVO 1.0.1) -->
+  <!-- CATEGORIAS -->
   <section id="categorias">
     <div class="container">
       <div class="sec-head reveal">
@@ -978,7 +928,7 @@
     </div>
   </section>
 
-  <!-- PERSONALIZAÇÃO (NOVO 1.0.1) -->
+  <!-- PERSONALIZAÇÃO -->
   <section id="personalizacao">
     <div class="container">
       <div class="sec-head reveal">
@@ -1076,16 +1026,6 @@
 
         <div class="faq-item reveal">
           <button class="faq-q">
-            <span>O app mostra fotos e biografias dos atores?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a">
-            <p>Sim. A partir da versão 1.0.1, cada título exibe uma seção de elenco com fotos dos atores, nomes, papéis e biografias detalhadas, acessível direto na tela de detalhes do filme ou série.</p>
-          </div>
-        </div>
-
-        <div class="faq-item reveal">
-          <button class="faq-q">
             <span>Quais categorias o catálogo oferece?</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -1113,11 +1053,30 @@
       <div class="cta-box reveal">
         <img src="logobg.png" alt="Flow Movies" onerror="this.style.display='none'">
         <h2>Comece a assistir agora no Flow Movies.</h2>
-        <p>Baixe a versão 1.0.1 para Android e tenha filmes, séries e animes com elenco detalhado, categorias e visual moderno sempre à mão.</p>
+        <p>Baixe a versão 1.0.1 para Android e tenha filmes, séries e animes com categorias organizadas e visual moderno sempre à mão.</p>
         <a class="btn btn-primary" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies1.0.1/Flow_Movies_v1.0.1.APK">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Baixar Flow_Movies_v1.0.1.APK</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APOIE / COMPRE-ME UMA COCA-COLA -->
+  <section id="apoie">
+    <div class="container">
+      <div class="donation-box reveal">
+        <div class="coke-icon">🥤</div>
+        <h2>Compre-me uma Coca-Cola</h2>
+        <p>Se o Flow Movies te ajuda a economizar tempo e diversão, considere me pagar uma Coca bem gelada! Qualquer valor simbólico é muito bem-vindo e ajuda a manter o projeto vivo.</p>
+        <div class="pix-area">
+          <span class="pix-label">Chave Pix (e-mail)</span>
+          <div class="pix-key-row">
+            <code id="pix-key">sampteken@gmail.com</code>
+            <button class="btn btn-primary btn-sm" id="copy-pix" type="button">Copiar</button>
+          </div>
+        </div>
+        <p class="donation-note">Qualquer valor é opcional e simbólico. Obrigado pelo apoio! 💙</p>
       </div>
     </div>
   </section>
@@ -1235,6 +1194,30 @@
     document.getElementById('strip-next').addEventListener('click', () => {
       track.scrollBy({ left: 260, behavior: 'smooth' });
     });
+
+    // Copiar chave Pix
+    const copyPixBtn = document.getElementById('copy-pix');
+    if (copyPixBtn) {
+      copyPixBtn.addEventListener('click', () => {
+        const key = document.getElementById('pix-key').textContent.trim();
+        navigator.clipboard.writeText(key).then(() => {
+          const original = copyPixBtn.textContent;
+          copyPixBtn.textContent = 'Copiado!';
+          setTimeout(() => { copyPixBtn.textContent = original; }, 2000);
+        }).catch(() => {
+          // Fallback para navegadores antigos
+          const textarea = document.createElement('textarea');
+          textarea.value = key;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          const original = copyPixBtn.textContent;
+          copyPixBtn.textContent = 'Copiado!';
+          setTimeout(() => { copyPixBtn.textContent = original; }, 2000);
+        });
+      });
+    }
   </script>
 </body>
 </html>
