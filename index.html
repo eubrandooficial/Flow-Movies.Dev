@@ -398,6 +398,19 @@
     .f-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; }
     .f-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
 
+    .f-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      margin-bottom: 12px;
+    }
+
     /* MODOS */
     .split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 
@@ -412,6 +425,105 @@
     .showcase-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
     .showcase-list li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 700; }
     .showcase-list svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ELENCO */
+    .actors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .actor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s;
+    }
+    .actor-card:hover { transform: translateY(-5px); border-color: var(--border-strong); background: var(--surface-2); }
+
+    .actor-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-2);
+      position: relative;
+    }
+
+    .actor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .actor-card:hover .actor-photo img { transform: scale(1.06); }
+
+    .actor-info { padding: 20px; }
+    .actor-info h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 3px; }
+    .actor-role {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .actor-info p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+
+    /* CATEGORIAS */
+    .cat-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .cat-chip:hover {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      transform: translateY(-3px);
+    }
+    .cat-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    /* PERSONALIZAÇÃO */
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .theme-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.25s var(--ease), border-color 0.25s;
+    }
+    .theme-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+
+    .theme-preview {
+      height: 72px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .theme-dark { background: linear-gradient(135deg, #0e0e0e, #1c1c1c); }
+    .theme-light { background: linear-gradient(135deg, #f7f7f7, #dedede); }
+    .theme-oled { background: #000000; }
+    .theme-glass { background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04)); }
+    .theme-blue { background: linear-gradient(135deg, #0a1428, #1e3a5f); }
+    .theme-purple { background: linear-gradient(135deg, #1a0a2e, #4a1d7a); }
+    .theme-card span { font-size: 0.82rem; font-weight: 800; }
 
     /* INSTALAÇÃO */
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -515,11 +627,15 @@
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .split-grid, .steps-grid { grid-template-columns: 1fr; }
+      .actors-grid { grid-template-columns: repeat(2, 1fr); }
+      .theme-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .features-grid { grid-template-columns: 1fr; }
+      .actors-grid { grid-template-columns: 1fr; }
+      .theme-grid { grid-template-columns: 1fr; }
       .hero { padding: 42px 0 26px; }
       .screen-card { flex: 0 0 180px; border-radius: 22px; }
       .screen-card img { border-radius: 16px; }
@@ -543,12 +659,13 @@
 
       <nav class="nav-links">
         <a href="#recursos">Recursos</a>
-        <a href="#modos">Modos</a>
+        <a href="#elenco">Elenco</a>
+        <a href="#categorias">Categorias</a>
         <a href="#instalacao">Instalação</a>
         <a href="#faq">Dúvidas</a>
       </nav>
 
-      <a class="btn btn-primary btn-sm" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies/Flow_Movies_v1.0.0.APK">
+      <a class="btn btn-primary btn-sm" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies1.0.1/Flow_Movies_v1.0.1.APK">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Baixar APK</span>
       </a>
@@ -560,19 +677,19 @@
     <div class="container">
       <div class="pill-badge hero-anim">
         <span class="pulse-dot"></span>
-        <span>Versão 1.0.0 Oficial para Android</span>
+        <span>Versão 1.0.1 Oficial para Android</span>
       </div>
 
       <h1 class="hero-anim d1">Cinema, séries e animes no seu bolso.</h1>
 
       <p class="hero-anim d2">
-        O Flow Movies reúne filmes, séries completas por temporadas e um modo dedicado de animes em uma interface rápida, escura e personalizável com múltiplos servidores de áudio.
+        O Flow Movies reúne filmes, séries completas por temporadas e um modo dedicado de animes em uma interface rápida, escura e personalizável — agora com elenco detalhado, biografias, categorias e ainda mais opções de personalização.
       </p>
 
       <div class="hero-actions hero-anim d3">
-        <a class="btn btn-primary" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies/Flow_Movies_v1.0.0.APK">
+        <a class="btn btn-primary" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies1.0.1/Flow_Movies_v1.0.1.APK">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Baixar Flow Movies v1.0.0</span>
+          <span>Baixar Flow Movies v1.0.1</span>
         </a>
         <a class="btn btn-dark" href="#recursos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -633,12 +750,12 @@
         <div class="stat-lbl">Fontes Dubladas PT-BR</div>
       </div>
       <div class="stat-box reveal">
-        <div class="stat-num" data-count="4" data-suffix="">0</div>
+        <div class="stat-num" data-count="6" data-suffix="+">0</div>
         <div class="stat-lbl">Temas Personalizáveis</div>
       </div>
       <div class="stat-box reveal">
-        <div class="stat-num" data-count="2" data-suffix=" em 1">0</div>
-        <div class="stat-lbl">Streaming e Modo Anime</div>
+        <div class="stat-num" data-count="12" data-suffix="+">0</div>
+        <div class="stat-lbl">Categorias de Conteúdo</div>
       </div>
       <div class="stat-box reveal">
         <div class="stat-num" data-count="100" data-suffix="%">0</div>
@@ -653,7 +770,7 @@
       <div class="sec-head reveal">
         <span class="sec-kicker">Qualidades do App</span>
         <h2>Projetado para assistir sem travamentos e do seu jeito.</h2>
-        <p>Cada recurso do Flow Movies foi pensado para entregar praticidade na busca, escolha de idioma e personalização visual.</p>
+        <p>Cada recurso do Flow Movies foi pensado para entregar praticidade na busca, escolha de idioma, informações do elenco e personalização visual.</p>
       </div>
 
       <div class="features-grid">
@@ -682,27 +799,30 @@
         </article>
 
         <article class="f-card reveal">
-          <div class="f-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          </div>
-          <h3>Temporadas e Episódios</h3>
-          <p>Séries completas com seletor de temporadas e grade de episódios, além de botões de Episódio Anterior e Próximo.</p>
-        </article>
-
-        <article class="f-card reveal">
+          <span class="f-tag">Novo 1.0.1</span>
           <div class="f-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>Perfis e Minha Lista</h3>
-          <p>Cada pessoa tem seu próprio perfil com foto personalizada, favoritos, lista para ver depois e histórico de continuar assistindo.</p>
+          <h3>Elenco e Biografias</h3>
+          <p>Cada título agora exibe fotos dos atores, nomes, papéis e biografias detalhadas do elenco principal, direto na tela do filme ou série.</p>
         </article>
 
         <article class="f-card reveal">
+          <span class="f-tag">Novo 1.0.1</span>
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>Categorias Organizadas</h3>
+          <p>Navegue por gêneros como Ação, Comédia, Drama, Terror, Ficção, Romance, Animação, Documentário, Anime e muito mais.</p>
+        </article>
+
+        <article class="f-card reveal">
+          <span class="f-tag">Novo 1.0.1</span>
           <div class="f-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
-          <h3>Aparência Personalizável</h3>
-          <p>Alterne instantaneamente entre Modo Noturno, Modo Claro, OLED Preto Puro para economia de bateria e Liquid Glass translúcido.</p>
+          <h3>Personalização Ampliada</h3>
+          <p>Agora com 6+ temas: Modo Noturno, Claro, OLED Preto Puro, Liquid Glass, Azul Meia-Noite e Roxo Neon, além de seletor de cor de destaque.</p>
         </article>
       </div>
     </div>
@@ -726,7 +846,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Carregamento animado e múltiplos servidores de reserva
+              Filtros por categoria e informações completas de elenco
             </li>
           </ul>
         </div>
@@ -741,13 +861,156 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Modo Liquid Glass e seletor de cor de destaque
+              6+ temas e seletor de cor de destaque personalizável
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Interface responsiva pensada para uso com uma mão
             </li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELENCO (NOVO 1.0.1) -->
+  <section id="elenco">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Novo na Versão 1.0.1</span>
+        <h2>Conheça quem está por trás de cada cena.</h2>
+        <p>Agora cada título exibe fotos dos atores, nomes, papéis e biografias detalhadas. Confira exemplos de elenco em destaque no app.</p>
+      </div>
+
+      <div class="actors-grid">
+        <article class="actor-card reveal">
+          <div class="actor-photo">
+            <img src="atores/wagner-moura.jpg" alt="Wagner Moura" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Wagner+Moura&background=151515&color=ffffff&size=400&bold=true&length=2';">
+          </div>
+          <div class="actor-info">
+            <h3>Wagner Moura</h3>
+            <span class="actor-role">Ator e diretor</span>
+            <p>Baiano conhecido como Capitão Nascimento em Tropa de Elite e como Pablo Escobar na série Narcos, com carreira marcante no cinema e no streaming.</p>
+          </div>
+        </article>
+
+        <article class="actor-card reveal">
+          <div class="actor-photo">
+            <img src="atores/fernanda-montenegro.jpg" alt="Fernanda Montenegro" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Fernanda+Montenegro&background=151515&color=ffffff&size=400&bold=true&length=2';">
+          </div>
+          <div class="actor-info">
+            <h3>Fernanda Montenegro</h3>
+            <span class="actor-role">Atriz</span>
+            <p>Uma das maiores atrizes do Brasil, indicada ao Oscar de Melhor Atriz por Central do Brasil, com carreira brilhante no teatro, cinema e TV.</p>
+          </div>
+        </article>
+
+        <article class="actor-card reveal">
+          <div class="actor-photo">
+            <img src="atores/selton-mello.jpg" alt="Selton Mello" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Selton+Mello&background=151515&color=ffffff&size=400&bold=true&length=2';">
+          </div>
+          <div class="actor-info">
+            <h3>Selton Mello</h3>
+            <span class="actor-role">Ator e diretor</span>
+            <p>Mineiro destaque em O Auto da Compadecida, O Palhaço e na dublagem de personagens icônicos, além de uma carreira sólida como diretor.</p>
+          </div>
+        </article>
+
+        <article class="actor-card reveal">
+          <div class="actor-photo">
+            <img src="atores/alice-braga.jpg" alt="Alice Braga" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Alice+Braga&background=151515&color=ffffff&size=400&bold=true&length=2';">
+          </div>
+          <div class="actor-info">
+            <h3>Alice Braga</h3>
+            <span class="actor-role">Atriz</span>
+            <p>Paulistana com carreira internacional, vista em Cidade de Deus, Eu Sou a Lenda, Elysium e na série Queen of the South.</p>
+          </div>
+        </article>
+
+        <article class="actor-card reveal">
+          <div class="actor-photo">
+            <img src="atores/rodrigo-santoro.jpg" alt="Rodrigo Santoro" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Rodrigo+Santoro&background=151515&color=ffffff&size=400&bold=true&length=2';">
+          </div>
+          <div class="actor-info">
+            <h3>Rodrigo Santoro</h3>
+            <span class="actor-role">Ator</span>
+            <p>Carioca com passagem por Hollywood em filmes como 300 e séries como Lost e Westworld, além de grande destaque no cinema nacional.</p>
+          </div>
+        </article>
+
+        <article class="actor-card reveal">
+          <div class="actor-photo">
+            <img src="atores/tais-araujo.jpg" alt="Taís Araújo" loading="lazy" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Ta%C3%ADs+Ara%C3%BAjo&background=151515&color=ffffff&size=400&bold=true&length=2';">
+          </div>
+          <div class="actor-info">
+            <h3>Taís Araújo</h3>
+            <span class="actor-role">Atriz</span>
+            <p>Carioca premiada por trabalhos em Da Cor do Pecado, Cheias de Charme e Viver a Vida, com forte presença na TV e no streaming.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS (NOVO 1.0.1) -->
+  <section id="categorias">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Novo na Versão 1.0.1</span>
+        <h2>Encontre seu próximo título por categoria.</h2>
+        <p>O catálogo do Flow Movies agora é organizado por gêneros, facilitando a descoberta de novos filmes, séries e animes.</p>
+      </div>
+
+      <div class="cat-grid reveal">
+        <span class="cat-chip">Ação</span>
+        <span class="cat-chip">Comédia</span>
+        <span class="cat-chip">Drama</span>
+        <span class="cat-chip">Terror</span>
+        <span class="cat-chip">Suspense</span>
+        <span class="cat-chip">Ficção Científica</span>
+        <span class="cat-chip">Romance</span>
+        <span class="cat-chip">Animação</span>
+        <span class="cat-chip">Documentário</span>
+        <span class="cat-chip">Anime</span>
+        <span class="cat-chip">Aventura</span>
+        <span class="cat-chip">Fantasia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONALIZAÇÃO (NOVO 1.0.1) -->
+  <section id="personalizacao">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Mais Personalização</span>
+        <h2>Deixe o app com a sua cara.</h2>
+        <p>A versão 1.0.1 traz novos temas e um seletor de cor de destaque para você ajustar cada detalhe do visual.</p>
+      </div>
+
+      <div class="theme-grid">
+        <div class="theme-card reveal">
+          <div class="theme-preview theme-dark"></div>
+          <span>Modo Noturno</span>
+        </div>
+        <div class="theme-card reveal">
+          <div class="theme-preview theme-light"></div>
+          <span>Modo Claro</span>
+        </div>
+        <div class="theme-card reveal">
+          <div class="theme-preview theme-oled"></div>
+          <span>OLED Preto Puro</span>
+        </div>
+        <div class="theme-card reveal">
+          <div class="theme-preview theme-glass"></div>
+          <span>Liquid Glass</span>
+        </div>
+        <div class="theme-card reveal">
+          <div class="theme-preview theme-blue"></div>
+          <span>Azul Meia-Noite</span>
+        </div>
+        <div class="theme-card reveal">
+          <div class="theme-preview theme-purple"></div>
+          <span>Roxo Neon</span>
         </div>
       </div>
     </div>
@@ -766,7 +1029,7 @@
         <div class="step-card reveal">
           <div class="step-num">01</div>
           <h3>Baixe o APK Oficial</h3>
-          <p>Toque no botão de download nesta página para baixar o arquivo Flow_Movies_v1.0.0.APK.</p>
+          <p>Toque no botão de download nesta página para baixar o arquivo Flow_Movies_v1.0.1.APK.</p>
         </div>
         <div class="step-card reveal">
           <div class="step-num">02</div>
@@ -813,11 +1076,31 @@
 
         <div class="faq-item reveal">
           <button class="faq-q">
+            <span>O app mostra fotos e biografias dos atores?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Sim. A partir da versão 1.0.1, cada título exibe uma seção de elenco com fotos dos atores, nomes, papéis e biografias detalhadas, acessível direto na tela de detalhes do filme ou série.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q">
+            <span>Quais categorias o catálogo oferece?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>O catálogo é organizado por gêneros como Ação, Comédia, Drama, Terror, Suspense, Ficção Científica, Romance, Animação, Documentário, Anime, Aventura e Fantasia.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q">
             <span>O link de download do APK é seguro?</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-a">
-            <p>Sim. O botão aponta diretamente para o arquivo Flow_Movies_v1.0.0.APK hospedado nas Releases oficiais do repositório no GitHub.</p>
+            <p>Sim. O botão aponta diretamente para o arquivo Flow_Movies_v1.0.1.APK hospedado nas Releases oficiais do repositório no GitHub.</p>
           </div>
         </div>
       </div>
@@ -830,10 +1113,10 @@
       <div class="cta-box reveal">
         <img src="logobg.png" alt="Flow Movies" onerror="this.style.display='none'">
         <h2>Comece a assistir agora no Flow Movies.</h2>
-        <p>Baixe a versão 1.0.0 para Android e tenha filmes, séries e animes com visual moderno sempre à mão.</p>
-        <a class="btn btn-primary" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies/Flow_Movies_v1.0.0.APK">
+        <p>Baixe a versão 1.0.1 para Android e tenha filmes, séries e animes com elenco detalhado, categorias e visual moderno sempre à mão.</p>
+        <a class="btn btn-primary" href="https://github.com/eubrandooficial/Flow-Movies.Dev/releases/download/FlowMovies1.0.1/Flow_Movies_v1.0.1.APK">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Baixar Flow_Movies_v1.0.0.APK</span>
+          <span>Baixar Flow_Movies_v1.0.1.APK</span>
         </a>
       </div>
     </div>
@@ -846,7 +1129,7 @@
         <img src="logobg.png" alt="Flow Movies" style="height:26px;" onerror="this.style.display='none'">
         <span>Flow Movies</span>
       </div>
-      <div>Versão 1.0.0 — Android APK</div>
+      <div>Versão 1.0.1 — Android APK</div>
     </div>
   </footer>
 
